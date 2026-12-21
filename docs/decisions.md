@@ -10,3 +10,5 @@
 | 2026-12-21 | Meme/TikTok SFX + one dad joke per video are part of the brand | Agreed |
 | 2026-12-21 | GitHub tool picks (tools.md, "Picked from GitHub") | Proposed |
 | 2026-12-21 | Faceless channel; green-screen meme reactions replace host moments | Agreed |
+| 2026-12-21 | Channel name: Footnoted | Agreed |
+| 2026-12-21 | Headline font: Playfair Display Bold | Agreed |

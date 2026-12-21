@@ -1,4 +1,6 @@
-# Brand bible (draft v0.2)
+# Footnoted: brand bible (draft v0.3)
+
+**Channel name:** Footnoted. The stuff history left in the footnotes.
 
 Built from a shot-by-shot study of two references (2026-12-21):
 - **Vox, "One state fixed gerrymandering. Here's how."** (VRtwUd0jwZA): the look.
@@ -29,7 +31,7 @@ Plus the creators in docs/inspirations.md.
 - **Data:** dot-grid and number-line animations with small "pop" ticks.
 
 ## Type
-- **Headlines / chapter cards:** bold serif (candidate: Playfair Display).
+- **Headlines / chapter cards:** **Playfair Display Bold** (decided).
 - **Labels, lower thirds:** sans, medium (candidate: Inter / Public Sans). Lower-third tag = coral bar + white text.
 - **Captions:** uppercase geometric sans, dark ink in **white rectangular boxes**, 1 to 3 short lines, centred in the lower-middle TikTok safe zone, synced word-for-word (WhisperX). The spoken key word turns coral. **No sound-description captions.**
 
@@ -40,7 +42,7 @@ Plus the creators in docs/inspirations.md.
 - Cutouts pop/slide in with an ease-out settle.
 
 ## Sound
-- **Narration** (Gemini, Google AI Studio): conversational, curious, enthusiastic, 160 to 180 wpm, no dead air. Voice name TBD.
+- **Narration** (Gemini, Google AI Studio): conversational, curious, enthusiastic, 160 to 180 wpm, no dead air. Proposed: Gemini voice **Puck** (backup Charon), being tested.
 - **Music:** low lo-fi / ambient electronic bed, ducked under the voice.
 - **Meme SFX (myinstants):** whoosh on entrances, pop/paper on graphics, stamp/impact on red X, a meme sting on the twist; themed sounds for subjects (growl, meow). About 1 meme sting per 5 s max. Log each in credits.md.
 - **Dad joke** at the end with a rimshot.
@@ -53,6 +55,6 @@ Plus the creators in docs/inspirations.md.
 - Meme reaction overlays on the twist, 1 to 2 per video.
 
 ## Still to decide
-- Channel name and handle
-- Final fonts
+- TikTok handle (check @footnoted availability)
+- Caption font: Inter proposed
 - Gemini voice name and style prompt
