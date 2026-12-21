@@ -4,7 +4,7 @@
 - Vox: "One state fixed gerrymandering. Here's how." https://www.youtube.com/watch?v=VRtwUd0jwZA
 - Vox: "Can there ever really be 'one China'?" https://www.youtube.com/watch?v=ZOJ1lX8ykhg
 
-## Similar creators to study
+## Similar creators to study (all approved by Saiful)
 | Creator | What to steal for our style |
 |---------|-----------------------------|
 | Vox (and its TikTok) | Map-driven storytelling, paper texture, one question answered per video |

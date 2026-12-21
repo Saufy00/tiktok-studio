@@ -12,3 +12,9 @@ To be built from Saiful's samples and the Vox inspirations. Fill in once decided
 - **Sound:** SFX palette (whoosh, pop, typewriter, record scratch), music bed rules
 - **Green screen usage:** when and how often
 - **Sign-off / recurring element:** TBD
+
+## Personality (agreed 2026-12-21)
+- Vox-style clarity, with a meme layer on top.
+- **Meme / TikTok sound effects** on reveals, punchlines and cuts (licensed or CC0 only; see docs/licensing.md).
+- **One dad joke per video**, written for the topic, landed with a rimshot. Usually at the end, as the sign-off.
+- Green screen meme moments (CreatorSet originals, no film/celebrity clips).
