@@ -4,7 +4,10 @@
 - Sounds are user uploads. Many are clips from films, TV, games, songs and memes owned by someone else.
 - The site gives no licence to reuse them. Downloading or a high play count doesn't make a clip royalty-free.
 - Risk on TikTok: muted audio, takedowns, strikes; worse if the account is ever monetised or sponsored.
-- **Rule:** use myinstants only to *find the vibe*. Then source the same kind of sound from a licensed library (Pixabay, Freesound CC0, vidIQ SFX) or recreate it.
+- **Decision (2026-12-21):** Saiful chose to keep myinstants as the main meme-SFX source. To keep the risk low:
+  - Prefer short generic meme sounds (vine boom, bruh, airhorn, rimshot) over clips of songs, film dialogue or famous voices.
+  - Log each sound's myinstants page in the episode's `credits.md`, so a flagged one can be swapped fast.
+  - If TikTok mutes or flags a video, replace that sound from a CC0 library and repost.
 
 ## creatorset.com free green screens: OK, with conditions
 - Same licence as all CreatorSet assets: personal **and business use allowed**, no credit required.

@@ -5,7 +5,7 @@
 | 2026-12-21 | Voiceover recorded by Saiful in Google AI Studio (Gemini) from our script + voice style | Agreed |
 | 2026-12-21 | Cinetic as the motion engine | Proposed |
 | 2026-12-21 | Tool arsenal beyond Cinetic (see tools.md) | Open |
-| 2026-12-21 | SFX source: myinstants vs licensed libraries | Open |
+| 2026-12-21 | Meme SFX from myinstants.com and green screens / cutouts from creatorset.com stay the main sources (Saiful's call; risks noted in licensing.md) | Agreed |
 | 2026-12-21 | Draw inspiration from all listed creators (inspirations.md) | Agreed |
 | 2026-12-21 | Meme/TikTok SFX + one dad joke per video are part of the brand | Agreed |
 | 2026-12-21 | GitHub tool picks (tools.md, "Picked from GitHub") | Proposed |
