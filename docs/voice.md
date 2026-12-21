@@ -1,7 +1,10 @@
 # Footnoted voice guide
 
+## Voice (locked 2026-12-21)
+Gemini voice: **Sami**
+
 ## Style prompt (paste into Gemini's style instructions)
-Narrate like a veteran nature-documentary host who has fallen hopelessly in love with the subject. Low, breathy, gravelly voice, half-whispered, as if not to scare the subject away. Sultry, sensual and coarse, savouring every word. Warm and slightly conspiratorial, like sharing a forbidden secret. Conversational pace with lingering pauses before reveals. Let the voice crack on the most surprising fact. Deliver the final dad joke completely deadpan.
+Narrate like a bassy sexy veteran nature-documentary host who has fallen hopelessly in love with the subject. Low, breathy, gravelly voice, half-whispered, as if not to scare the subject away. Sultry, sensual and coarse, savouring every word. Warm and slightly conspiratorial, like sharing a forbidden secret. Conversational pace with lingering pauses before reveals. Let the voice crack on the most surprising fact. Deliver the final dad joke completely deadpan.
 
 Avoid naming real people (e.g. famous narrators) in the prompt: describe the qualities instead.
 
