@@ -12,3 +12,4 @@
 | 2026-12-21 | Faceless channel; green-screen meme reactions replace host moments | Agreed |
 | 2026-12-21 | Channel name: Footnoted | Agreed |
 | 2026-12-21 | Headline font: Playfair Display Bold | Agreed |
+| 2026-12-21 | Voice: sultry, whispery nature-documentary parody (docs/voice.md) | Agreed; voice name being tested |
