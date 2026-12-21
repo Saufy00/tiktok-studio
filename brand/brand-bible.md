@@ -46,17 +46,13 @@ Plus the creators in docs/inspirations.md.
 - **Dad joke** at the end with a rimshot.
 - **Loudness:** about -14 LUFS (ffmpeg-normalize).
 
-## Host
-Both references have a host on camera roughly half the time; Phil drops into frame holding a prop. We don't have a host yet. Options:
-- (a) Faceless, with CreatorSet green-screen reactions standing in for the host's moments.
-- (b) A consistent AI character or mascot.
-- (c) Saiful's hands / voice with a real prop.
+## Host (decided 2026-12-21)
+**Faceless.** Voice only (Gemini). Where the references cut to a host, we cut to a CreatorSet green-screen meme reaction, a cut-out pop-in, or a prop/object shot. Phil's "drop into frame" hook becomes the subject object or a meme reaction dropping in with a whoosh.
 
 ## Green screen (CreatorSet)
 - Meme reaction overlays on the twist, 1 to 2 per video.
 
 ## Still to decide
-- Host option (above)
 - Channel name and handle
 - Final fonts
 - Gemini voice name and style prompt
