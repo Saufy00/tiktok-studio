@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Playfair Display";font-weight:700;src:url(assets/fonts/playfair-display-latin-700-normal.woff2)}
+@font-face{font-family:"Playfair Display";font-weight:900;src:url(assets/fonts/playfair-display-latin-900-normal.woff2)}
+@font-face{font-family:"Inter";font-weight:600;src:url(assets/fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:"Inter";font-weight:800;src:url(assets/fonts/inter-latin-800-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F2F0EC}
+#root{position:relative;width:1080px;height:1920px;background:#F2F0EC;color:#1A1A1A;font-family:Inter}
+.scene{position:absolute;inset:0}
+.grain{position:absolute;inset:0;background:url(assets/grain.png);pointer-events:none;z-index:50}
+.head{position:absolute;left:70px;right:70px;top:190px;font-family:"Playfair Display";font-weight:900;font-size:104px;line-height:1.02;text-align:center;letter-spacing:-1px}
+.head.small{font-size:120px}
+.head em{font-style:normal;color:#D96B43}
+.center{position:absolute;left:190px;top:600px;width:700px;height:700px}
+.center svg{width:100%;height:100%}
+.map{position:absolute;left:0;top:380px;width:1080px;height:1080px}
+.map.mini{left:240px;top:560px;width:600px;height:600px}
+.globe{left:40px;top:420px;width:1000px;height:1000px}
+.xmark{position:absolute;left:0;right:0;top:520px;text-align:center;font-family:Inter;font-weight:800;font-size:640px;line-height:1;color:#C23B3B;text-shadow:0 8px 0 rgba(0,0,0,.15)}
+.sticker{position:absolute;right:70px;top:1120px;background:#FFE34D;border:7px solid #1A1A1A;padding:18px 30px;font-family:Inter;font-weight:800;font-size:56px;line-height:1.05;transform:rotate(6deg);box-shadow:10px 10px 0 #1A1A1A}
+.sticker.big{left:90px;right:auto;top:470px;font-size:84px;transform:rotate(-7deg);background:#F2F0EC}
+.banner{position:absolute;left:0;right:0;top:1150px;margin:auto;width:max-content;background:#1A1A1A;color:#F2F0EC;font-family:"Playfair Display";font-weight:900;font-size:110px;padding:6px 40px}
+.dots{position:absolute;left:0;right:0;top:700px;text-align:center;font-family:"Playfair Display";font-weight:900;font-size:300px;color:#D96B43}
+.card{position:absolute;left:150px;right:150px;top:170px;background:#fff;border:6px solid #1A1A1A;box-shadow:12px 12px 0 rgba(0,0,0,.15);padding:24px;text-align:center;transform:rotate(-2deg)}
+.card .yr{font-family:"Playfair Display";font-weight:900;font-size:150px;line-height:1;color:#D96B43}
+.card .who{font-family:Inter;font-weight:800;font-size:52px;letter-spacing:1px}
+.tag{position:absolute;background:#1A1A1A;color:#F2F0EC;font-family:Inter;font-weight:800;font-size:42px;padding:8px 18px;letter-spacing:3px}
+.people{position:absolute;left:120px;right:120px;top:820px;display:flex;justify-content:space-around}
+.person{width:240px;text-align:center}.person svg{width:200px;height:275px}
+.plabel{font-family:Inter;font-weight:800;font-size:42px;letter-spacing:4px;margin-top:6px}
+.pin{position:absolute;left:0;right:0;top:1200px;text-align:center;font-family:Inter;font-weight:800;font-size:48px;letter-spacing:3px}
+.hlword{position:absolute;left:0;right:0;top:220px;text-align:center;font-family:"Playfair Display";font-weight:900;font-size:120px}
+.hlword span{background:linear-gradient(#FFE34D,#FFE34D) no-repeat 0 85%/0% 100%;padding:0 10px}
+.bub{position:absolute;background:#fff;border:7px solid #1A1A1A;border-radius:40px;padding:20px 40px;font-family:"Playfair Display";font-weight:900;font-size:100px;box-shadow:10px 10px 0 #1A1A1A}
+.ticket{position:absolute;width:300px;background:#fff;border:4px solid #1A1A1A;padding:20px;font-family:Inter;font-weight:600;font-size:30px;line-height:1.3;box-shadow:6px 6px 0 rgba(0,0,0,.2)}
+.ticket b{font-weight:800;color:#D96B43;font-size:36px}
+.counter{position:absolute;left:0;right:0;top:170px;margin:auto;width:max-content;background:#1A1A1A;color:#F2F0EC;font-family:Inter;font-weight:800;font-size:72px;padding:10px 40px;z-index:5}
+.tm{position:absolute;left:0;right:0;top:420px;text-align:center;font-family:"Playfair Display";font-weight:900;font-size:620px;line-height:1}
+.strike{position:absolute;left:170px;width:740px;top:700px;height:46px;background:#C23B3B;transform-origin:left center;transform:rotate(-20deg)}
+.sub{position:absolute;left:0;right:0;top:1170px;text-align:center;font-family:Inter;font-weight:800;font-size:66px;letter-spacing:4px}
+.endcard{position:absolute;inset:0;background:#1A1A1A;color:#F2F0EC;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:40}
+.fn{font-family:"Playfair Display";font-weight:900;font-size:170px}
+.fns{font-family:Inter;font-weight:600;font-size:40px;letter-spacing:2px;color:#D96B43;margin-top:10px}
+.cap{position:absolute;left:0;right:0;top:1440px;display:flex;justify-content:center;z-index:45}
+.cap .box{background:#fff;border:5px solid #1A1A1A;padding:12px 26px;max-width:920px;text-align:center;font-family:Inter;font-weight:800;font-size:76px;line-height:1.08;letter-spacing:-.5px;box-shadow:8px 8px 0 rgba(0,0,0,.18)}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="64.5" data-width="1080" data-height="1920">
+<audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="64.5" data-track-index="9"></audio>
+<div class="scene clip" id="s1" data-start="0" data-duration="4.45"><h1 class="head" id="h1">Where does<br><em>Hawaiian pizza</em><br>come from?</h1><div class="center" id="pz1"><svg viewBox="-260 -260 520 520" class="pizza"><circle r="250" fill="#E2A75C"/><circle r="222" fill="#C8452F"/><circle r="214" fill="#F2CF6B"/>
+<g fill="#E9B94F" opacity=".7"><circle cx="-80" cy="-60" r="40"/><circle cx="90" cy="70" r="46"/><circle cx="40" cy="-120" r="30"/><circle cx="-110" cy="100" r="34"/></g>
+<g class="ham" fill="#E58A8A" stroke="#B85C5C" stroke-width="4"><rect class="h" x="-150" y="-40" width="58" height="50" rx="10" transform="rotate(12 -121 -15)"/><rect class="h" x="-20" y="-170" width="58" height="50" rx="10" transform="rotate(-8 9 -145)"/><rect class="h" x="90" y="-60" width="58" height="50" rx="10" transform="rotate(20 119 -35)"/><rect class="h" x="10" y="60" width="58" height="50" rx="10" transform="rotate(-15 39 85)"/><rect class="h" x="-110" y="110" width="58" height="50" rx="10" transform="rotate(8 -81 135)"/><rect class="h" x="110" y="110" width="58" height="50" rx="10" transform="rotate(-20 139 135)"/><rect class="h" x="-60" y="-130" width="58" height="50" rx="10" transform="rotate(30 -31 -105)"/></g><g class="pine" fill="#FFD84A" stroke="#D9A400" stroke-width="4"><path class="p" d="M-60,-20 l50,0 l-10,44 l-30,0 z" transform="rotate(10 -35 2)"/><path class="p" d="M60,-150 l50,0 l-10,44 l-30,0 z" transform="rotate(-20 85 -128)"/><path class="p" d="M140,10 l50,0 l-10,44 l-30,0 z" transform="rotate(35 165 32)"/><path class="p" d="M-170,30 l50,0 l-10,44 l-30,0 z" transform="rotate(-15 -145 52)"/><path class="p" d="M30,150 l50,0 l-10,44 l-30,0 z" transform="rotate(5 55 172)"/><path class="p" d="M-40,160 l50,0 l-10,44 l-30,0 z" transform="rotate(40 -15 182)"/><path class="p" d="M-140,-120 l50,0 l-10,44 l-30,0 z" transform="rotate(-30 -115 -98)"/></g></svg></div></div>
+<div class="scene clip" id="s2" data-start="4.45" data-duration="1.70"><h1 class="head small" id="h2">Hawaii?</h1><img class="map" src="assets/maps/map-hawaii.svg"/><div class="xmark" id="x2">✕</div></div>
+<div class="scene clip" id="s3" data-start="6.15" data-duration="4.90"><h1 class="head small" id="h3">Italy?</h1><img class="map" id="it" src="assets/maps/map-italy.svg"/><div class="xmark" id="x3">✕</div><div class="sticker" id="st3">ABSOLUTELY<br>NOT.</div></div>
+<div class="scene clip" id="s4" data-start="11.05" data-duration="5.15"><h1 class="head" id="h4">It was<br>invented in…</h1><div class="dots" id="dots"><span>.</span><span>.</span><span>.</span></div><img class="map" id="ca" src="assets/maps/map-canada.svg"/><div class="banner" id="b4">CANADA 🇨🇦</div><div class="sticker big" id="st4">WAIT,<br>WHAT?!</div></div>
+<div class="scene clip" id="s5" data-start="16.2" data-duration="7.35"><div class="card" id="k5"><div class="yr">1954</div><div class="who">Sam Panopoulos, 20</div></div><img class="map globe" id="gl" src="assets/maps/map-route.svg"/><div class="tag" id="t5a" style="left:820px;top:1020px">GREECE</div><div class="tag" id="t5b" style="left:640px;top:1110px">NAPLES</div><div class="tag" id="t5c" style="left:120px;top:880px">CANADA</div><div id="shp" style="position:absolute;left:470px;top:760px;width:180px"><svg viewBox="0 0 200 120" class="ship"><path d="M10 70 L190 70 L160 110 L40 110 Z" fill="#1A1A1A"/><rect x="60" y="35" width="80" height="35" fill="#F2F0EC" stroke="#1A1A1A" stroke-width="6"/><rect x="95" y="5" width="20" height="30" fill="#D96B43" stroke="#1A1A1A" stroke-width="6"/></svg></div></div>
+<div class="scene clip" id="s6" data-start="23.55" data-duration="6.55"><h1 class="head small" id="h6">Years later…</h1><div id="sg" style="position:absolute;left:190px;top:420px;width:700px"><svg viewBox="0 0 700 420" class="sign"><rect x="20" y="40" width="660" height="300" rx="40" fill="#D96B43" stroke="#1A1A1A" stroke-width="10"/>
+<circle cx="600" cy="60" r="46" fill="#F2F0EC" stroke="#1A1A1A" stroke-width="8"/><ellipse cx="600" cy="60" rx="80" ry="18" fill="none" stroke="#1A1A1A" stroke-width="8"/>
+<text x="350" y="185" font-family="Playfair Display" font-weight="900" font-size="104" fill="#F2F0EC" text-anchor="middle">Satellite</text>
+<text x="350" y="275" font-family="Inter" font-weight="800" font-size="44" letter-spacing="14" fill="#1A1A1A" text-anchor="middle">RESTAURANT</text>
+<rect x="320" y="340" width="20" height="80" fill="#1A1A1A"/><rect x="360" y="340" width="20" height="80" fill="#1A1A1A"/></svg></div><div class="people" id="pp"><div class="person"><svg viewBox="0 0 160 220"><circle cx="80" cy="60" r="46" fill="#1A1A1A"/><path d="M10 220 Q10 120 80 120 Q150 120 150 220 Z" fill="#1A1A1A"/></svg><div class="plabel">SAM</div></div><div class="person"><svg viewBox="0 0 160 220"><circle cx="80" cy="60" r="46" fill="#3a3a3a"/><path d="M10 220 Q10 120 80 120 Q150 120 150 220 Z" fill="#3a3a3a"/></svg><div class="plabel">ELIAS</div></div><div class="person"><svg viewBox="0 0 160 220"><circle cx="80" cy="60" r="46" fill="#555"/><path d="M10 220 Q10 120 80 120 Q150 120 150 220 Z" fill="#555"/></svg><div class="plabel">NIKITAS</div></div></div><div class="pin" id="pn6">📍 CHATHAM, ONTARIO</div></div>
+<div class="scene clip" id="s7" data-start="30.1" data-duration="4.00"><div id="tk" style="position:absolute;left:290px;top:470px;width:500px"><svg viewBox="0 0 400 420" class="takeout"><path d="M60 120 L340 120 L300 400 L100 400 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round"/>
+<path d="M60 120 L130 40 L270 40 L340 120" fill="#F2F0EC" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round"/><path d="M150 40 Q200 -30 250 40" fill="none" stroke="#1A1A1A" stroke-width="8"/>
+<circle cx="200" cy="260" r="62" fill="#C23B3B"/><text x="200" y="282" font-family="Playfair Display" font-weight="900" font-size="64" fill="#F2F0EC" text-anchor="middle">福</text></svg></div><div class="hlword" id="hw7"><span>SWEET</span> &amp; <span>SOUR</span></div></div>
+<div class="scene clip" id="s8" data-start="34.1" data-duration="6.50"><h1 class="head small" id="h8">So one day…</h1><div class="center" id="pz8"><svg viewBox="-260 -260 520 520" class="pizza"><circle r="250" fill="#E2A75C"/><circle r="222" fill="#C8452F"/><circle r="214" fill="#F2CF6B"/>
+<g fill="#E9B94F" opacity=".7"><circle cx="-80" cy="-60" r="40"/><circle cx="90" cy="70" r="46"/><circle cx="40" cy="-120" r="30"/><circle cx="-110" cy="100" r="34"/></g>
+<g class="ham" fill="#E58A8A" stroke="#B85C5C" stroke-width="4"><rect class="h" x="-150" y="-40" width="58" height="50" rx="10" transform="rotate(12 -121 -15)"/><rect class="h" x="-20" y="-170" width="58" height="50" rx="10" transform="rotate(-8 9 -145)"/><rect class="h" x="90" y="-60" width="58" height="50" rx="10" transform="rotate(20 119 -35)"/><rect class="h" x="10" y="60" width="58" height="50" rx="10" transform="rotate(-15 39 85)"/><rect class="h" x="-110" y="110" width="58" height="50" rx="10" transform="rotate(8 -81 135)"/><rect class="h" x="110" y="110" width="58" height="50" rx="10" transform="rotate(-20 139 135)"/><rect class="h" x="-60" y="-130" width="58" height="50" rx="10" transform="rotate(30 -31 -105)"/></g><g class="pine" fill="#FFD84A" stroke="#D9A400" stroke-width="4"><path class="p" d="M-60,-20 l50,0 l-10,44 l-30,0 z" transform="rotate(10 -35 2)"/><path class="p" d="M60,-150 l50,0 l-10,44 l-30,0 z" transform="rotate(-20 85 -128)"/><path class="p" d="M140,10 l50,0 l-10,44 l-30,0 z" transform="rotate(35 165 32)"/><path class="p" d="M-170,30 l50,0 l-10,44 l-30,0 z" transform="rotate(-15 -145 52)"/><path class="p" d="M30,150 l50,0 l-10,44 l-30,0 z" transform="rotate(5 55 172)"/><path class="p" d="M-40,160 l50,0 l-10,44 l-30,0 z" transform="rotate(40 -15 182)"/><path class="p" d="M-140,-120 l50,0 l-10,44 l-30,0 z" transform="rotate(-30 -115 -98)"/></g></svg></div><div class="banner" id="b8">ON A PIZZA?!</div></div>
+<div class="scene clip" id="s9" data-start="40.6" data-duration="1.75"><div class="bub" id="bb1" style="left:80px;top:420px;transform:rotate(-8deg)">CRAZY!</div><div class="bub" id="bb2" style="left:520px;top:620px;transform:rotate(7deg)">PINEAPPLE?!</div><div class="bub" id="bb3" style="left:140px;top:860px;transform:rotate(4deg)">NO.</div><div class="bub" id="bb4" style="left:560px;top:1020px;transform:rotate(-5deg)">WHY?!</div></div>
+<div class="scene clip" id="s10" data-start="42.35" data-duration="2.95"><div class="ticket" data-layout-ignore id="tk0" style="left:80px;top:360px;transform:rotate(-15deg)">ORDER #100<br><b>1× HAWAIIAN</b></div><div class="ticket" data-layout-ignore id="tk1" style="left:253px;top:457px;transform:rotate(-8deg)">ORDER #107<br><b>1× HAWAIIAN</b></div><div class="ticket" data-layout-ignore id="tk2" style="left:426px;top:554px;transform:rotate(-1deg)">ORDER #114<br><b>1× HAWAIIAN</b></div><div class="ticket" data-layout-ignore id="tk3" style="left:599px;top:651px;transform:rotate(6deg)">ORDER #121<br><b>1× HAWAIIAN</b></div><div class="ticket" data-layout-ignore id="tk4" style="left:772px;top:748px;transform:rotate(13deg)">ORDER #128<br><b>1× HAWAIIAN</b></div><div class="ticket" data-layout-ignore id="tk5" style="left:185px;top:845px;transform:rotate(-10deg)">ORDER #135<br><b>1× HAWAIIAN</b></div><div class="ticket" data-layout-ignore id="tk6" style="left:358px;top:942px;transform:rotate(-3deg)">ORDER #142<br><b>1× HAWAIIAN</b></div><div class="ticket" data-layout-ignore id="tk7" style="left:531px;top:399px;transform:rotate(4deg)">ORDER #149<br><b>1× HAWAIIAN</b></div><div class="ticket" data-layout-ignore id="tk8" style="left:704px;top:496px;transform:rotate(11deg)">ORDER #156<br><b>1× HAWAIIAN</b></div><div class="ticket" data-layout-ignore id="tk9" style="left:117px;top:593px;transform:rotate(-12deg)">ORDER #163<br><b>1× HAWAIIAN</b></div><div class="ticket" data-layout-ignore id="tk10" style="left:290px;top:690px;transform:rotate(-5deg)">ORDER #170<br><b>1× HAWAIIAN</b></div><div class="ticket" data-layout-ignore id="tk11" style="left:463px;top:787px;transform:rotate(2deg)">ORDER #177<br><b>1× HAWAIIAN</b></div><div class="ticket" data-layout-ignore id="tk12" style="left:636px;top:884px;transform:rotate(9deg)">ORDER #184<br><b>1× HAWAIIAN</b></div><div class="ticket" data-layout-ignore id="tk13" style="left:809px;top:981px;transform:rotate(-14deg)">ORDER #191<br><b>1× HAWAIIAN</b></div><div class="counter" id="cnt">ORDERS: <span id="cn">0</span></div></div>
+<div class="scene clip" id="s11" data-start="45.3" data-duration="9.30"><h1 class="head small" id="h11">And the name?</h1><img class="map mini" id="hm" src="assets/maps/map-hawaii.svg"/><div class="xmark" id="x11">✕</div><div id="cn11" style="position:absolute;left:330px;top:440px;width:420px"><svg viewBox="0 0 420 560" class="can"><ellipse cx="210" cy="60" rx="190" ry="44" fill="#BDB6A8" stroke="#1A1A1A" stroke-width="8"/>
+<rect x="20" y="60" width="380" height="440" fill="#F7D046" stroke="#1A1A1A" stroke-width="8"/><ellipse cx="210" cy="500" rx="190" ry="44" fill="#F7D046" stroke="#1A1A1A" stroke-width="8"/>
+<rect x="20" y="150" width="380" height="250" fill="#F2F0EC" stroke="#1A1A1A" stroke-width="6"/>
+<rect id="hl" x="44" y="190" width="332" height="90" fill="#FFE34D"/>
+<text x="210" y="262" font-family="Playfair Display" font-weight="900" font-size="60" fill="#1A1A1A" text-anchor="middle">HAWAIIAN</text>
+<text x="210" y="330" font-family="Inter" font-weight="800" font-size="28" letter-spacing="3" fill="#D96B43" text-anchor="middle">SLICED PINEAPPLE</text>
+<text x="210" y="372" font-family="Inter" font-weight="600" font-size="22" letter-spacing="1" data-layout-ignore="" fill="#1A1A1A" text-anchor="middle">IN HEAVY SYRUP · 1960s</text></svg></div></div>
+<div class="scene clip" id="s12" data-start="54.6" data-duration="3.05"><div class="tm" id="tm">™</div><div class="strike" id="sk"></div><div class="sub" id="sb12">NEVER TRADEMARKED</div></div>
+<div class="scene clip" id="s13" data-start="57.65" data-duration="6.85"><div class="center" id="pz13"><svg viewBox="-260 -260 520 520" class="pizza"><circle r="250" fill="#E2A75C"/><circle r="222" fill="#C8452F"/><circle r="214" fill="#F2CF6B"/>
+<g fill="#E9B94F" opacity=".7"><circle cx="-80" cy="-60" r="40"/><circle cx="90" cy="70" r="46"/><circle cx="40" cy="-120" r="30"/><circle cx="-110" cy="100" r="34"/></g>
+<g class="ham" fill="#E58A8A" stroke="#B85C5C" stroke-width="4"><rect class="h" x="-150" y="-40" width="58" height="50" rx="10" transform="rotate(12 -121 -15)"/><rect class="h" x="-20" y="-170" width="58" height="50" rx="10" transform="rotate(-8 9 -145)"/><rect class="h" x="90" y="-60" width="58" height="50" rx="10" transform="rotate(20 119 -35)"/><rect class="h" x="10" y="60" width="58" height="50" rx="10" transform="rotate(-15 39 85)"/><rect class="h" x="-110" y="110" width="58" height="50" rx="10" transform="rotate(8 -81 135)"/><rect class="h" x="110" y="110" width="58" height="50" rx="10" transform="rotate(-20 139 135)"/><rect class="h" x="-60" y="-130" width="58" height="50" rx="10" transform="rotate(30 -31 -105)"/></g><g class="pine" fill="#FFD84A" stroke="#D9A400" stroke-width="4"><path class="p" d="M-60,-20 l50,0 l-10,44 l-30,0 z" transform="rotate(10 -35 2)"/><path class="p" d="M60,-150 l50,0 l-10,44 l-30,0 z" transform="rotate(-20 85 -128)"/><path class="p" d="M140,10 l50,0 l-10,44 l-30,0 z" transform="rotate(35 165 32)"/><path class="p" d="M-170,30 l50,0 l-10,44 l-30,0 z" transform="rotate(-15 -145 52)"/><path class="p" d="M30,150 l50,0 l-10,44 l-30,0 z" transform="rotate(5 55 172)"/><path class="p" d="M-40,160 l50,0 l-10,44 l-30,0 z" transform="rotate(40 -15 182)"/><path class="p" d="M-140,-120 l50,0 l-10,44 l-30,0 z" transform="rotate(-30 -115 -98)"/></g></svg></div><div class="endcard clip" id="ec" data-start="61.9" data-duration="2.60"><div class="fn">Footnoted</div><div class="fns">the stuff history left in the footnotes</div></div></div>
+<div class="cap clip" id="c0" data-start="0.47" data-duration="1.97"><div class="box"><span id="w0">OK,</span> <span id="w1">SO…</span></div></div><div class="cap clip" id="c1" data-start="2.44" data-duration="0.43"><div class="box"><span id="w2">WHERE</span> <span id="w3">DO</span> <span id="w4">YOU</span></div></div><div class="cap clip" id="c2" data-start="2.87" data-duration="0.44"><div class="box"><span id="w5">THINK</span> <span id="w6">HAWAIIAN</span></div></div><div class="cap clip" id="c3" data-start="3.31" data-duration="1.31"><div class="box"><span id="w7">PIZZA</span> <span id="w8">COMES</span> <span id="w9">FROM?</span></div></div><div class="cap clip" id="c4" data-start="4.62" data-duration="0.68"><div class="box"><span id="w10">HAWAII?</span></div></div><div class="cap clip" id="c5" data-start="5.30" data-duration="0.94"><div class="box"><span id="w11">NOPE.</span></div></div><div class="cap clip" id="c6" data-start="6.24" data-duration="2.27"><div class="box"><span id="w12">ITALY?</span></div></div><div class="cap clip" id="c7" data-start="9.27" data-duration="1.88"><div class="box"><span id="w13">ABSOLUTELY</span> <span id="w14">NOT.</span></div></div><div class="cap clip" id="c8" data-start="11.15" data-duration="1.93"><div class="box"><span id="w15">IT</span> <span id="w16">WAS</span> <span id="w17">INVENTED</span></div></div><div class="cap clip" id="c9" data-start="13.08" data-duration="1.22"><div class="box"><span id="w18">IN…</span></div></div><div class="cap clip" id="c10" data-start="14.74" data-duration="1.49"><div class="box"><span id="w19">CANADA!</span></div></div><div class="cap clip" id="c11" data-start="16.23" data-duration="1.67"><div class="box"><span id="w20">IN</span> <span id="w21">1954,</span> <span id="w22">A</span></div></div><div class="cap clip" id="c12" data-start="17.90" data-duration="0.67"><div class="box"><span id="w23">TWENTY-YEAR-OLD</span></div></div><div class="cap clip" id="c13" data-start="18.57" data-duration="0.88"><div class="box"><span id="w24">GREEK</span> <span id="w25">GUY</span> <span id="w26">NAMED</span></div></div><div class="cap clip" id="c14" data-start="19.45" data-duration="1.10"><div class="box"><span id="w27">SAM</span> <span id="w28">PANOPOULOS</span></div></div><div class="cap clip" id="c15" data-start="20.55" data-duration="0.66"><div class="box"><span id="w29">STOPPED</span> <span id="w30">IN</span></div></div><div class="cap clip" id="c16" data-start="21.21" data-duration="1.01"><div class="box"><span id="w31">NAPLES,</span> <span id="w32">ON</span> <span id="w33">HIS</span></div></div><div class="cap clip" id="c17" data-start="22.22" data-duration="1.40"><div class="box"><span id="w34">WAY</span> <span id="w35">TO</span> <span id="w36">CANADA.</span></div></div><div class="cap clip" id="c18" data-start="23.62" data-duration="1.12"><div class="box"><span id="w37">YEARS</span> <span id="w38">LATER,</span> <span id="w39">HE</span></div></div><div class="cap clip" id="c19" data-start="24.74" data-duration="0.98"><div class="box"><span id="w40">AND</span> <span id="w41">HIS</span> <span id="w42">BROTHERS</span></div></div><div class="cap clip" id="c20" data-start="25.72" data-duration="1.23"><div class="box"><span id="w43">RAN</span> <span id="w44">THE</span> <span id="w45">SATELLITE</span></div></div><div class="cap clip" id="c21" data-start="26.95" data-duration="0.98"><div class="box"><span id="w46">RESTAURANT</span> <span id="w47">IN</span></div></div><div class="cap clip" id="c22" data-start="27.93" data-duration="2.19"><div class="box"><span id="w48">CHATHAM,</span> <span id="w49">ONTARIO.</span></div></div><div class="cap clip" id="c23" data-start="30.12" data-duration="1.09"><div class="box"><span id="w50">SAM</span> <span id="w51">LOVED</span> <span id="w52">THE</span></div></div><div class="cap clip" id="c24" data-start="31.21" data-duration="0.81"><div class="box"><span id="w53">SWEET-AND-SOUR</span></div></div><div class="cap clip" id="c25" data-start="32.02" data-duration="0.82"><div class="box"><span id="w54">FLAVOURS</span> <span id="w55">OF</span></div></div><div class="cap clip" id="c26" data-start="32.84" data-duration="1.29"><div class="box"><span id="w56">CHINESE</span> <span id="w57">TAKEOUT.</span></div></div><div class="cap clip" id="c27" data-start="34.13" data-duration="1.19"><div class="box"><span id="w58">SO</span> <span id="w59">ONE</span> <span id="w60">DAY…</span></div></div><div class="cap clip" id="c28" data-start="35.32" data-duration="1.54"><div class="box"><span id="w61">HE</span> <span id="w62">PUT</span> <span id="w63">HAM</span></div></div><div class="cap clip" id="c29" data-start="36.86" data-duration="0.96"><div class="box"><span id="w64">AND</span> <span id="w65">CANNED</span></div></div><div class="cap clip" id="c30" data-start="37.82" data-duration="1.65"><div class="box"><span id="w66">PINEAPPLE…</span></div></div><div class="cap clip" id="c31" data-start="39.47" data-duration="1.28"><div class="box"><span id="w67">ON</span> <span id="w68">A</span> <span id="w69">PIZZA.</span></div></div><div class="cap clip" id="c32" data-start="40.75" data-duration="0.87"><div class="box"><span id="w70">CUSTOMERS</span> <span id="w71">SAID</span> <span id="w72">HE</span></div></div><div class="cap clip" id="c33" data-start="41.62" data-duration="0.75"><div class="box"><span id="w73">WAS</span> <span id="w74">CRAZY.</span></div></div><div class="cap clip" id="c34" data-start="42.37" data-duration="1.03"><div class="box"><span id="w75">THEN</span> <span id="w76">THEY</span> <span id="w77">KEPT</span></div></div><div class="cap clip" id="c35" data-start="43.40" data-duration="1.95"><div class="box"><span id="w78">ORDERING</span> <span id="w79">IT.</span></div></div><div class="cap clip" id="c36" data-start="45.35" data-duration="1.09"><div class="box"><span id="w80">AND</span> <span id="w81">THE</span> <span id="w82">NAME?</span></div></div><div class="cap clip" id="c37" data-start="46.44" data-duration="1.23"><div class="box"><span id="w83">NOTHING</span> <span id="w84">TO</span> <span id="w85">DO</span></div></div><div class="cap clip" id="c38" data-start="47.67" data-duration="1.92"><div class="box"><span id="w86">WITH</span> <span id="w87">THE</span> <span id="w88">ISLANDS.</span></div></div><div class="cap clip" id="c39" data-start="49.59" data-duration="1.20"><div class="box"><span id="w89">HE</span> <span id="w90">NAMED</span> <span id="w91">IT</span></div></div><div class="cap clip" id="c40" data-start="50.79" data-duration="1.53"><div class="box"><span id="w92">AFTER</span> <span id="w93">THE</span> <span id="w94">BRAND</span></div></div><div class="cap clip" id="c41" data-start="52.32" data-duration="1.50"><div class="box"><span id="w95">ON</span> <span id="w96">THE</span> <span id="w97">PINEAPPLE</span></div></div><div class="cap clip" id="c42" data-start="53.82" data-duration="0.87"><div class="box"><span id="w98">CAN.</span></div></div><div class="cap clip" id="c43" data-start="54.69" data-duration="1.48"><div class="box"><span id="w99">HE</span> <span id="w100">NEVER</span> <span id="w101">EVEN</span></div></div><div class="cap clip" id="c44" data-start="56.17" data-duration="1.67"><div class="box"><span id="w102">TRADEMARKED</span> <span id="w103">IT.</span></div></div><div class="cap clip" id="c45" data-start="57.84" data-duration="0.80"><div class="box"><span id="w104">I&#x27;D</span> <span id="w105">TELL</span> <span id="w106">YOU</span></div></div><div class="cap clip" id="c46" data-start="58.64" data-duration="1.05"><div class="box"><span id="w107">ANOTHER</span> <span id="w108">PIZZA</span></div></div><div class="cap clip" id="c47" data-start="59.69" data-duration="0.57"><div class="box"><span id="w109">JOKE…</span></div></div><div class="cap clip" id="c48" data-start="60.26" data-duration="1.15"><div class="box"><span id="w110">BUT</span> <span id="w111">IT&#x27;S</span> <span id="w112">A</span></div></div><div class="cap clip" id="c49" data-start="61.41" data-duration="1.59"><div class="box"><span id="w113">LITTLE</span> <span id="w114">CHEESY.</span></div></div>
+<div class="grain"></div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({paused:true});
+tl.from("#pz1",{y:-1400,rotation:-90,duration:.55,ease:"back.out(1.4)"},0.05);
+tl.from("#h1",{opacity:0,y:40,duration:.3},0.5);
+tl.to("#pz1",{rotation:25,duration:3.6,ease:"none"},0.6);
+tl.from("#s2 .map",{scale:1.25,duration:1.6,ease:"power2.out"},4.45);
+tl.from("#x2",{scale:3,opacity:0,duration:.18,ease:"power4.in"},5.3);
+tl.from("#it",{scale:1.2,duration:4.6,ease:"power1.out"},6.15);
+tl.from("#st3",{scale:0,rotation:-20,duration:.25,ease:"back.out(3)"},9.32);
+tl.from("#x3",{scale:3,opacity:0,duration:.18,ease:"power4.in"},9.25);
+tl.from("#h4",{opacity:0,y:40,duration:.3},11.1);
+tl.from("#dots span",{opacity:0,stagger:.6,duration:.1},12.0);
+tl.from("#ca",{scale:2.4,opacity:0,duration:.25,ease:"power4.out"},14.739999999999998);
+tl.to(["#h4","#dots"],{opacity:0,duration:.1},14.739999999999998);
+tl.from("#b4",{y:200,opacity:0,duration:.25,ease:"back.out(2)"},14.84);
+tl.from("#st4",{scale:0,rotation:15,duration:.25,ease:"back.out(3)"},15.04);
+tl.to("#s4",{x:"+=14",yoyo:true,repeat:5,duration:.04},14.78);
+tl.from("#k5",{y:-300,opacity:0,duration:.35,ease:"back.out(1.6)"},16.3);
+tl.from("#gl",{scale:.6,rotation:-25,opacity:0,duration:.8,ease:"power3.out"},16.25);
+tl.from("#t5a",{scale:0,duration:.2,ease:"back.out(3)"},18.62);
+tl.from("#t5b",{scale:0,duration:.2,ease:"back.out(3)"},21.26);
+tl.from("#t5c",{scale:0,duration:.2,ease:"back.out(3)"},22.71);
+tl.fromTo("#shp",{x:420,y:330,opacity:0},{x:-260,y:110,opacity:1,duration:2.41,ease:"power1.inOut"},20.6);
+tl.from("#h6",{opacity:0,y:30,duration:.3},23.6);
+tl.from("#pp .person",{y:400,opacity:0,stagger:.15,duration:.35,ease:"back.out(1.6)"},25.080000000000002);
+tl.from("#sg",{scale:0,rotation:-8,duration:.35,ease:"back.out(2)"},26.21);
+tl.from("#pn6",{y:80,opacity:0,duration:.25},27.98);
+tl.from("#tk",{y:900,rotation:20,duration:.45,ease:"back.out(1.4)"},30.15);
+tl.from("#hw7",{opacity:0,y:30,duration:.2},31.26);
+tl.fromTo("#hw7 span",{backgroundSize:"0% 100%"},{backgroundSize:"100% 100%",duration:.35,stagger:.25},31.360000000000003);
+tl.from("#h8",{opacity:0,y:30,duration:.3},34.15);
+tl.from("#pz8",{scale:.2,opacity:0,duration:.4,ease:"back.out(1.5)"},34.6);
+tl.from("#pz8 .ham .h",{y:-700,opacity:0,stagger:.06,duration:.25,ease:"power3.in"},36.49);
+tl.from("#pz8 .pine .p",{y:-700,opacity:0,stagger:.12,duration:.3,ease:"power3.in"},37.769999999999996);
+tl.from("#b8",{scale:0,duration:.2,ease:"back.out(3)"},39.52);
+tl.from("#s9 .bub",{scale:0,stagger:.3,duration:.18,ease:"back.out(3)"},40.65);
+tl.from("#s10 .ticket",{y:-1500,stagger:.15,duration:.3,ease:"power2.in"},42.6);
+tl.from("#cnt",{opacity:0,duration:.2},42.4);
+const cobj={v:0};tl.to(cobj,{v:9999,duration:2.4,ease:"power2.in",onUpdate:()=>{document.getElementById("cn").textContent=Math.round(cobj.v).toLocaleString("en-US")}},42.6);
+tl.from("#h11",{opacity:0,y:30,duration:.3},45.35);
+tl.from("#hm",{opacity:0,scale:.8,duration:.3},46.39);
+tl.from("#x11",{scale:3,opacity:0,duration:.18,ease:"power4.in"},48.34);
+tl.to(["#hm","#x11","#h11"],{opacity:0,duration:.2},49.44);
+tl.from("#cn11",{y:1200,rotation:-15,duration:.45,ease:"back.out(1.3)"},49.59);
+tl.fromTo("#hl",{attr:{width:0}},{attr:{width:332},duration:.4,ease:"power2.out"},52.07);
+tl.to("#cn11",{scale:1.15,duration:.4,ease:"power2.out"},52.97);
+tl.from("#tm",{scale:0,duration:.3,ease:"back.out(2)"},54.65);
+tl.fromTo("#sk",{scaleX:0},{scaleX:1,duration:.2,ease:"power4.out"},56.22);
+tl.from("#sb12",{opacity:0,y:30,duration:.25},56.37);
+tl.from("#pz13",{scale:.2,rotation:-120,opacity:0,duration:.5,ease:"back.out(1.4)"},57.7);
+tl.to("#pz13",{rotation:40,duration:4.5,ease:"none"},58.2);
+tl.from("#ec",{y:1920,duration:.35,ease:"power3.out"},61.9);
+tl.from("#c0 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},0.47);
+tl.set("#w0",{color:"#D96B43"},0.52);tl.set("#w0",{color:"#1A1A1A"},1.62);
+tl.set("#w1",{color:"#D96B43"},1.60);tl.set("#w1",{color:"#1A1A1A"},2.29);
+tl.from("#c1 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},2.44);
+tl.set("#w2",{color:"#D96B43"},2.49);tl.set("#w2",{color:"#1A1A1A"},2.65);
+tl.set("#w3",{color:"#D96B43"},2.63);tl.set("#w3",{color:"#1A1A1A"},2.80);
+tl.set("#w4",{color:"#D96B43"},2.78);tl.set("#w4",{color:"#1A1A1A"},2.94);
+tl.from("#c2 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},2.87);
+tl.set("#w5",{color:"#D96B43"},2.92);tl.set("#w5",{color:"#1A1A1A"},3.09);
+tl.set("#w6",{color:"#D96B43"},3.07);tl.set("#w6",{color:"#1A1A1A"},3.38);
+tl.from("#c3 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},3.31);
+tl.set("#w7",{color:"#D96B43"},3.36);tl.set("#w7",{color:"#1A1A1A"},3.67);
+tl.set("#w8",{color:"#D96B43"},3.65);tl.set("#w8",{color:"#1A1A1A"},3.96);
+tl.set("#w9",{color:"#D96B43"},3.94);tl.set("#w9",{color:"#1A1A1A"},4.11);
+tl.from("#c4 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},4.62);
+tl.set("#w10",{color:"#D96B43"},4.67);tl.set("#w10",{color:"#1A1A1A"},5.08);
+tl.from("#c5 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},5.30);
+tl.set("#w11",{color:"#D96B43"},5.35);tl.set("#w11",{color:"#1A1A1A"},5.79);
+tl.from("#c6 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},6.24);
+tl.set("#w12",{color:"#D96B43"},6.29);tl.set("#w12",{color:"#1A1A1A"},7.63);
+tl.from("#c7 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},9.27);
+tl.set("#w13",{color:"#D96B43"},9.32);tl.set("#w13",{color:"#1A1A1A"},10.68);
+tl.set("#w14",{color:"#D96B43"},10.66);tl.set("#w14",{color:"#1A1A1A"},10.95);
+tl.from("#c8 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},11.15);
+tl.set("#w15",{color:"#D96B43"},11.20);tl.set("#w15",{color:"#1A1A1A"},11.50);
+tl.set("#w16",{color:"#D96B43"},11.48);tl.set("#w16",{color:"#1A1A1A"},12.32);
+tl.set("#w17",{color:"#D96B43"},12.30);tl.set("#w17",{color:"#1A1A1A"},13.15);
+tl.from("#c9 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},13.08);
+tl.set("#w18",{color:"#D96B43"},13.13);tl.set("#w18",{color:"#1A1A1A"},13.42);
+tl.from("#c10 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},14.74);
+tl.set("#w19",{color:"#D96B43"},14.79);tl.set("#w19",{color:"#1A1A1A"},16.07);
+tl.from("#c11 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},16.23);
+tl.set("#w20",{color:"#D96B43"},16.28);tl.set("#w20",{color:"#1A1A1A"},16.52);
+tl.set("#w21",{color:"#D96B43"},16.50);tl.set("#w21",{color:"#1A1A1A"},17.75);
+tl.set("#w22",{color:"#D96B43"},17.73);tl.set("#w22",{color:"#1A1A1A"},17.97);
+tl.from("#c12 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},17.90);
+tl.set("#w23",{color:"#D96B43"},17.95);tl.set("#w23",{color:"#1A1A1A"},18.64);
+tl.from("#c13 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},18.57);
+tl.set("#w24",{color:"#D96B43"},18.62);tl.set("#w24",{color:"#1A1A1A"},18.86);
+tl.set("#w25",{color:"#D96B43"},18.84);tl.set("#w25",{color:"#1A1A1A"},19.08);
+tl.set("#w26",{color:"#D96B43"},19.06);tl.set("#w26",{color:"#1A1A1A"},19.52);
+tl.from("#c14 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},19.45);
+tl.set("#w27",{color:"#D96B43"},19.50);tl.set("#w27",{color:"#1A1A1A"},19.74);
+tl.set("#w28",{color:"#D96B43"},19.72);tl.set("#w28",{color:"#1A1A1A"},20.62);
+tl.from("#c15 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},20.55);
+tl.set("#w29",{color:"#D96B43"},20.60);tl.set("#w29",{color:"#1A1A1A"},21.06);
+tl.set("#w30",{color:"#D96B43"},21.04);tl.set("#w30",{color:"#1A1A1A"},21.28);
+tl.from("#c16 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},21.21);
+tl.set("#w31",{color:"#D96B43"},21.26);tl.set("#w31",{color:"#1A1A1A"},21.85);
+tl.set("#w32",{color:"#D96B43"},21.83);tl.set("#w32",{color:"#1A1A1A"},22.07);
+tl.set("#w33",{color:"#D96B43"},22.05);tl.set("#w33",{color:"#1A1A1A"},22.29);
+tl.from("#c17 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},22.22);
+tl.set("#w34",{color:"#D96B43"},22.27);tl.set("#w34",{color:"#1A1A1A"},22.51);
+tl.set("#w35",{color:"#D96B43"},22.49);tl.set("#w35",{color:"#1A1A1A"},22.73);
+tl.set("#w36",{color:"#D96B43"},22.71);tl.set("#w36",{color:"#1A1A1A"},23.39);
+tl.from("#c18 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},23.62);
+tl.set("#w37",{color:"#D96B43"},23.67);tl.set("#w37",{color:"#1A1A1A"},23.93);
+tl.set("#w38",{color:"#D96B43"},23.91);tl.set("#w38",{color:"#1A1A1A"},24.57);
+tl.set("#w39",{color:"#D96B43"},24.55);tl.set("#w39",{color:"#1A1A1A"},24.81);
+tl.from("#c19 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},24.74);
+tl.set("#w40",{color:"#D96B43"},24.79);tl.set("#w40",{color:"#1A1A1A"},25.06);
+tl.set("#w41",{color:"#D96B43"},25.04);tl.set("#w41",{color:"#1A1A1A"},25.30);
+tl.set("#w42",{color:"#D96B43"},25.28);tl.set("#w42",{color:"#1A1A1A"},25.79);
+tl.from("#c20 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},25.72);
+tl.set("#w43",{color:"#D96B43"},25.77);tl.set("#w43",{color:"#1A1A1A"},26.04);
+tl.set("#w44",{color:"#D96B43"},26.02);tl.set("#w44",{color:"#1A1A1A"},26.28);
+tl.set("#w45",{color:"#D96B43"},26.26);tl.set("#w45",{color:"#1A1A1A"},27.02);
+tl.from("#c21 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},26.95);
+tl.set("#w46",{color:"#D96B43"},27.00);tl.set("#w46",{color:"#1A1A1A"},27.75);
+tl.set("#w47",{color:"#D96B43"},27.73);tl.set("#w47",{color:"#1A1A1A"},28.00);
+tl.from("#c22 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},27.93);
+tl.set("#w48",{color:"#D96B43"},27.98);tl.set("#w48",{color:"#1A1A1A"},29.24);
+tl.set("#w49",{color:"#D96B43"},29.22);tl.set("#w49",{color:"#1A1A1A"},29.97);
+tl.from("#c23 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},30.12);
+tl.set("#w50",{color:"#D96B43"},30.17);tl.set("#w50",{color:"#1A1A1A"},30.46);
+tl.set("#w51",{color:"#D96B43"},30.44);tl.set("#w51",{color:"#1A1A1A"},31.00);
+tl.set("#w52",{color:"#D96B43"},30.98);tl.set("#w52",{color:"#1A1A1A"},31.28);
+tl.from("#c24 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},31.21);
+tl.set("#w53",{color:"#D96B43"},31.26);tl.set("#w53",{color:"#1A1A1A"},32.09);
+tl.from("#c25 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},32.02);
+tl.set("#w54",{color:"#D96B43"},32.07);tl.set("#w54",{color:"#1A1A1A"},32.64);
+tl.set("#w55",{color:"#D96B43"},32.62);tl.set("#w55",{color:"#1A1A1A"},32.91);
+tl.from("#c26 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},32.84);
+tl.set("#w56",{color:"#D96B43"},32.89);tl.set("#w56",{color:"#1A1A1A"},33.45);
+tl.set("#w57",{color:"#D96B43"},33.43);tl.set("#w57",{color:"#1A1A1A"},34.00);
+tl.from("#c27 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},34.13);
+tl.set("#w58",{color:"#D96B43"},34.18);tl.set("#w58",{color:"#1A1A1A"},34.45);
+tl.set("#w59",{color:"#D96B43"},34.43);tl.set("#w59",{color:"#1A1A1A"},34.69);
+tl.set("#w60",{color:"#D96B43"},34.67);tl.set("#w60",{color:"#1A1A1A"},34.94);
+tl.from("#c28 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},35.32);
+tl.set("#w61",{color:"#D96B43"},35.37);tl.set("#w61",{color:"#1A1A1A"},35.71);
+tl.set("#w62",{color:"#D96B43"},35.69);tl.set("#w62",{color:"#1A1A1A"},36.61);
+tl.set("#w63",{color:"#D96B43"},36.59);tl.set("#w63",{color:"#1A1A1A"},36.93);
+tl.from("#c29 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},36.86);
+tl.set("#w64",{color:"#D96B43"},36.91);tl.set("#w64",{color:"#1A1A1A"},37.25);
+tl.set("#w65",{color:"#D96B43"},37.23);tl.set("#w65",{color:"#1A1A1A"},37.89);
+tl.from("#c30 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},37.82);
+tl.set("#w66",{color:"#D96B43"},37.87);tl.set("#w66",{color:"#1A1A1A"},38.86);
+tl.from("#c31 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},39.47);
+tl.set("#w67",{color:"#D96B43"},39.52);tl.set("#w67",{color:"#1A1A1A"},39.77);
+tl.set("#w68",{color:"#D96B43"},39.75);tl.set("#w68",{color:"#1A1A1A"},40.00);
+tl.set("#w69",{color:"#D96B43"},39.98);tl.set("#w69",{color:"#1A1A1A"},40.46);
+tl.from("#c32 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},40.75);
+tl.set("#w70",{color:"#D96B43"},40.80);tl.set("#w70",{color:"#1A1A1A"},41.48);
+tl.set("#w71",{color:"#D96B43"},41.46);tl.set("#w71",{color:"#1A1A1A"},41.58);
+tl.set("#w72",{color:"#D96B43"},41.56);tl.set("#w72",{color:"#1A1A1A"},41.69);
+tl.from("#c33 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},41.62);
+tl.set("#w73",{color:"#D96B43"},41.67);tl.set("#w73",{color:"#1A1A1A"},41.79);
+tl.set("#w74",{color:"#D96B43"},41.77);tl.set("#w74",{color:"#1A1A1A"},42.00);
+tl.from("#c34 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},42.37);
+tl.set("#w75",{color:"#D96B43"},42.42);tl.set("#w75",{color:"#1A1A1A"},42.79);
+tl.set("#w76",{color:"#D96B43"},42.77);tl.set("#w76",{color:"#1A1A1A"},43.13);
+tl.set("#w77",{color:"#D96B43"},43.11);tl.set("#w77",{color:"#1A1A1A"},43.47);
+tl.from("#c35 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},43.40);
+tl.set("#w78",{color:"#D96B43"},43.45);tl.set("#w78",{color:"#1A1A1A"},44.51);
+tl.set("#w79",{color:"#D96B43"},44.49);tl.set("#w79",{color:"#1A1A1A"},44.85);
+tl.from("#c36 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},45.35);
+tl.set("#w80",{color:"#D96B43"},45.40);tl.set("#w80",{color:"#1A1A1A"},45.66);
+tl.set("#w81",{color:"#D96B43"},45.64);tl.set("#w81",{color:"#1A1A1A"},45.91);
+tl.set("#w82",{color:"#D96B43"},45.89);tl.set("#w82",{color:"#1A1A1A"},46.16);
+tl.from("#c37 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},46.44);
+tl.set("#w83",{color:"#D96B43"},46.49);tl.set("#w83",{color:"#1A1A1A"},47.13);
+tl.set("#w84",{color:"#D96B43"},47.11);tl.set("#w84",{color:"#1A1A1A"},47.43);
+tl.set("#w85",{color:"#D96B43"},47.41);tl.set("#w85",{color:"#1A1A1A"},47.74);
+tl.from("#c38 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},47.67);
+tl.set("#w86",{color:"#D96B43"},47.72);tl.set("#w86",{color:"#1A1A1A"},48.05);
+tl.set("#w87",{color:"#D96B43"},48.03);tl.set("#w87",{color:"#1A1A1A"},48.36);
+tl.set("#w88",{color:"#D96B43"},48.34);tl.set("#w88",{color:"#1A1A1A"},49.28);
+tl.from("#c39 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},49.59);
+tl.set("#w89",{color:"#D96B43"},49.64);tl.set("#w89",{color:"#1A1A1A"},49.96);
+tl.set("#w90",{color:"#D96B43"},49.94);tl.set("#w90",{color:"#1A1A1A"},50.56);
+tl.set("#w91",{color:"#D96B43"},50.54);tl.set("#w91",{color:"#1A1A1A"},50.86);
+tl.from("#c40 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},50.79);
+tl.set("#w92",{color:"#D96B43"},50.84);tl.set("#w92",{color:"#1A1A1A"},51.79);
+tl.set("#w93",{color:"#D96B43"},51.77);tl.set("#w93",{color:"#1A1A1A"},52.09);
+tl.set("#w94",{color:"#D96B43"},52.07);tl.set("#w94",{color:"#1A1A1A"},52.39);
+tl.from("#c41 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},52.32);
+tl.set("#w95",{color:"#D96B43"},52.37);tl.set("#w95",{color:"#1A1A1A"},52.69);
+tl.set("#w96",{color:"#D96B43"},52.67);tl.set("#w96",{color:"#1A1A1A"},52.99);
+tl.set("#w97",{color:"#D96B43"},52.97);tl.set("#w97",{color:"#1A1A1A"},53.89);
+tl.from("#c42 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},53.82);
+tl.set("#w98",{color:"#D96B43"},53.87);tl.set("#w98",{color:"#1A1A1A"},54.19);
+tl.from("#c43 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},54.69);
+tl.set("#w99",{color:"#D96B43"},54.74);tl.set("#w99",{color:"#1A1A1A"},54.95);
+tl.set("#w100",{color:"#D96B43"},54.93);tl.set("#w100",{color:"#1A1A1A"},55.85);
+tl.set("#w101",{color:"#D96B43"},55.83);tl.set("#w101",{color:"#1A1A1A"},56.24);
+tl.from("#c44 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},56.17);
+tl.set("#w102",{color:"#D96B43"},56.22);tl.set("#w102",{color:"#1A1A1A"},57.03);
+tl.set("#w103",{color:"#D96B43"},57.01);tl.set("#w103",{color:"#1A1A1A"},57.23);
+tl.from("#c45 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},57.84);
+tl.set("#w104",{color:"#D96B43"},57.89);tl.set("#w104",{color:"#1A1A1A"},58.12);
+tl.set("#w105",{color:"#D96B43"},58.10);tl.set("#w105",{color:"#1A1A1A"},58.51);
+tl.set("#w106",{color:"#D96B43"},58.49);tl.set("#w106",{color:"#1A1A1A"},58.71);
+tl.from("#c46 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},58.64);
+tl.set("#w107",{color:"#D96B43"},58.69);tl.set("#w107",{color:"#1A1A1A"},59.34);
+tl.set("#w108",{color:"#D96B43"},59.32);tl.set("#w108",{color:"#1A1A1A"},59.76);
+tl.from("#c47 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},59.69);
+tl.set("#w109",{color:"#D96B43"},59.74);tl.set("#w109",{color:"#1A1A1A"},59.97);
+tl.from("#c48 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},60.26);
+tl.set("#w110",{color:"#D96B43"},60.31);tl.set("#w110",{color:"#1A1A1A"},60.52);
+tl.set("#w111",{color:"#D96B43"},60.50);tl.set("#w111",{color:"#1A1A1A"},61.30);
+tl.set("#w112",{color:"#D96B43"},61.28);tl.set("#w112",{color:"#1A1A1A"},61.48);
+tl.from("#c49 .box",{scale:.85,opacity:0,duration:.12,ease:"back.out(3)"},61.41);
+tl.set("#w113",{color:"#D96B43"},61.46);tl.set("#w113",{color:"#1A1A1A"},61.86);
+tl.set("#w114",{color:"#D96B43"},61.84);tl.set("#w114",{color:"#1A1A1A"},62.23);
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script></body></html>
