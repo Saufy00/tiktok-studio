@@ -42,7 +42,7 @@ Plus the creators in docs/inspirations.md.
 - Cutouts pop/slide in with an ease-out settle.
 
 ## Sound
-- **Narration** (Gemini, Google AI Studio): "sultry nature-documentary" parody. Low, breathy, gravelly, half-whispered, warm and conspiratorial, conversational pace with long savouring pauses, occasional voice crack on the twist. Saiful's brief: sultry, whispery, sensual, coarse, documentary-narrator gravitas. Single voice (locked): **Sami**, bright, bubbly adult anime-narrator style. Style prompt in docs/voice.md. Expression tags in docs/voice.md.
+- **Narration** (Gemini, Google AI Studio): one voice, **Sami** (locked), in a bright, bubbly adult anime-narrator style: high, clean, playful, teasing, gasps at surprises, giggles at the dad joke, fast conversational pace. Style prompt and expression tags in docs/voice.md.
 - **Music:** low lo-fi / ambient electronic bed, ducked under the voice.
 - **Meme SFX (myinstants):** whoosh on entrances, pop/paper on graphics, stamp/impact on red X, a meme sting on the twist; themed sounds for subjects (growl, meow). About 1 meme sting per 5 s max. Log each in credits.md.
 - **Dad joke** at the end with a rimshot.
