@@ -20,6 +20,17 @@ Daily TikTok explainers about the things nobody tells you: little-known studies 
 
 The AI Agent Developer owns the glue: turning stages that repeat every day into scripts and agent skills in this repo.
 
+## Setup
+
+Needs Python 3.10+, Node 20+ and FFmpeg. On Windows, run these in WSL (Ubuntu).
+
+```bash
+scripts/setup.sh   # Python tools in .venv, HyperFrames via npm
+scripts/check.sh   # confirms every tool loads; generates nothing
+```
+
+Installed: Cinetic skill (`.claude/skills/cinetic-studio`), HyperFrames, faster-whisper, WhisperX, rembg, auto-editor, ffmpeg-normalize, pyalex, plus Cinetic's Python extras. Whisper and rembg download their model weights on first use.
+
 ## Repo layout
 
 ```
