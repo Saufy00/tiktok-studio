@@ -1,0 +1,11 @@
+{
+  "name": "tiktok-studio",
+  "private": true,
+  "description": "Daily TikTok explainer pipeline",
+  "scripts": {
+    "hyperframes": "hyperframes"
+  },
+  "devDependencies": {
+    "hyperframes": "^0.10.58"
+  }
+}

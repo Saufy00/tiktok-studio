@@ -1,0 +1,15 @@
+# Cinetic studio extras
+numpy
+scipy
+skia-python
+uharfbuzz
+opencv-python-headless
+# Captions and word timing
+faster-whisper
+whisperx
+# Cutouts, pacing, loudness
+rembg[cpu]
+auto-editor
+ffmpeg-normalize
+# Fact-checking
+pyalex
