@@ -14,3 +14,4 @@
 | 2026-12-21 | Headline font: Playfair Display Bold | Agreed |
 | 2026-12-21 | Voice: sultry, whispery nature-documentary parody (docs/voice.md) | Agreed |
 | 2026-12-21 | Gemini voice: Sami, with the style prompt in docs/voice.md | Agreed |
+| 2026-12-21 | Double act: Sami narrator + Achernar sidekick (adult, bubbly anime-style) | Agreed |
