@@ -1,43 +1,62 @@
-# Brand bible (draft v0.1)
+# Brand bible (draft v0.2)
 
-Built from Saiful's two Vox references ("One state fixed gerrymandering", "Can there ever really be 'one China'?") and the creators in docs/inspirations.md. **Draft:** to be checked against a shot-by-shot study of the references.
+Built from a shot-by-shot study of two references (2026-12-21):
+- **Vox, "One state fixed gerrymandering. Here's how."** (VRtwUd0jwZA): the look.
+- **Phil Edwards, "Why Reebok is called Reebok"** (Short, CtCB_zBjHvo): the vertical pacing, humour and payoff.
+
+Plus the creators in docs/inspirations.md.
 
 ## Format
-- 1080 × 1920, 30 fps, 45 to 75 s.
-- Structure: **Hook (0 to 2 s)** → **Question** → **3 evidence beats** → **Twist / payoff** → **Dad joke sign-off**.
-- One question per video, said out loud in the first 5 s.
+- 1080 × 1920, 30 fps, 45 to 60 s (Phil's Short: 57 s).
+- Structure (from the Reebok Short):
+  1. **Hook, 0 to 2 s:** motion + the question out loud ("OK, so have you ever wondered why…?").
+  2. **Backstory:** where it started.
+  3. **Complication:** the obvious answer was wrong / blocked.
+  4. **Discovery:** the obscure source that cracks it.
+  5. **Visual proof:** show the hidden detail in something the viewer has seen a million times.
+  6. **Dad joke + out.** No outro filler.
+- One question per video.
 
 ## Look: "explainer on paper"
-- **Base:** warm off-white paper (#F4EFE6) with subtle grain; dark charcoal ink (#1E1E1E).
-- **Accent:** one loud colour per video, used only for the thing that matters (default Vox-like yellow #FFD400; alternates: red #E8452C, teal #1FA6A0).
-- **Archive:** black-and-white photos, cut out (rembg) with a white sticker border and a soft drop shadow, slightly rotated.
-- **Maps:** flat, muted land (#D9D2C3), water as paper colour, borders as thin ink lines; the focus region fills with the accent and the camera pushes in.
-- **Highlighter:** key words in documents and headlines get a swiped accent highlight.
-- **Annotations:** hand-drawn circles, arrows and underlines that draw on (Johnny Harris style).
+- **Paper base:** #F2F0EC with subtle newsprint grain.
+- **Ink:** #1A1A1A.
+- **Accent:** warm coral #D96B43, only for the thing that matters.
+- **Highlighter:** yellow marker swipes over quotes, laws and documents.
+- **Secondary (data only):** blue #2A5CAD, red #C23B3B, purple #6A388F.
+- **Alternate card background** (Phil style, for playful beats): warm speckled yellow/orange with soft pink and teal blob borders.
+- **Archive:** two treatments. (a) rectangular "clipping" card with a soft shadow (rgba(0,0,0,0.15)), or (b) a cut-out (rembg) that pops or slides in. Full-bleed 9:16 for video B-roll.
+- **Maps:** cream land with fine grain, soft grey borders, focus region filled solid; slow push-in / pan on old maps.
+- **Data:** dot-grid and number-line animations with small "pop" ticks.
 
 ## Type
-- Headlines: a bold condensed sans (candidate: Inter Tight / Archivo Bold).
-- Captions: same family, medium weight, 76 px, max 3 words per line, centred in the lower third; the spoken word pops in accent colour. **No sound-description captions.**
-- Labels on maps / documents: small caps, ink colour.
+- **Headlines / chapter cards:** bold serif (candidate: Playfair Display).
+- **Labels, lower thirds:** sans, medium (candidate: Inter / Public Sans). Lower-third tag = coral bar + white text.
+- **Captions:** uppercase geometric sans, dark ink in **white rectangular boxes**, 1 to 3 short lines, centred in the lower-middle TikTok safe zone, synced word-for-word (WhisperX). The spoken key word turns coral. **No sound-description captions.**
 
 ## Motion and pacing
-- Something changes every 1.5 to 3 s: a cut, a push, a highlight, a cutout sliding in.
-- Moves are quick in, soft settle (ease-out), no floaty drifts.
-- Transitions: paper slide, map zoom-through, match cut on a shape.
+- Picture changes every **1.5 to 3 s** (Vox long-form runs 2.5 to 4 s; we go faster for TikTok).
+- **Hard cuts** on narration beats, no flashy wipes. Energy comes from pace, pops and slides.
+- **Elimination gag:** rapid list ("Lion. Tiger. Puma.") with a big red X stamping on each, about 1 s per item.
+- Cutouts pop/slide in with an ease-out settle.
 
 ## Sound
-- Narration (Gemini, Google AI Studio): curious, warm, slightly conspiratorial, about 165 words per minute. Voice name TBD.
-- Music bed: low, minimal, ducks under voice.
-- **Meme SFX (myinstants):** on reveals, punchlines and "wait, what?" moments, max 1 every 5 s so they stay funny. Log each in the episode's credits.md.
-- **Dad joke** in the last 5 s, landed with a rimshot / "ba-dum-tss".
-- Loudness: voice around -14 LUFS integrated (ffmpeg-normalize).
+- **Narration** (Gemini, Google AI Studio): conversational, curious, enthusiastic, 160 to 180 wpm, no dead air. Voice name TBD.
+- **Music:** low lo-fi / ambient electronic bed, ducked under the voice.
+- **Meme SFX (myinstants):** whoosh on entrances, pop/paper on graphics, stamp/impact on red X, a meme sting on the twist; themed sounds for subjects (growl, meow). About 1 meme sting per 5 s max. Log each in credits.md.
+- **Dad joke** at the end with a rimshot.
+- **Loudness:** about -14 LUFS (ffmpeg-normalize).
+
+## Host
+Both references have a host on camera roughly half the time; Phil drops into frame holding a prop. We don't have a host yet. Options:
+- (a) Faceless, with CreatorSet green-screen reactions standing in for the host's moments.
+- (b) A consistent AI character or mascot.
+- (c) Saiful's hands / voice with a real prop.
 
 ## Green screen (CreatorSet)
-- Meme reaction overlays for the twist moment, 1 to 2 per video.
-- Original CreatorSet animations only, no film or celebrity clips.
+- Meme reaction overlays on the twist, 1 to 2 per video.
 
 ## Still to decide
+- Host option (above)
 - Channel name and handle
-- Final fonts and accent colour
+- Final fonts
 - Gemini voice name and style prompt
-- Recurring intro sting or signature element
